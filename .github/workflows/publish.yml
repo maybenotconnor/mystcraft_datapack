@@ -26,10 +26,12 @@ jobs:
           # but the zip asset names keep the "v" (e.g. mystcraft_datapack_v1.7.10.zip).
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
-          # Read the compatible Minecraft versions, flatten newlines to spaces.
-          gv="$(tr '\n' ' ' < .github/mc-game-versions.txt | tr -s ' ' | sed 's/^ *//;s/ *$//')"
-          echo "game_versions=$gv" >> "$GITHUB_OUTPUT"
-          echo "tag=$TAG | version=${TAG#v} | game-versions=$gv"
+          # Read the compatible Minecraft versions (comma- or newline-separated).
+          # mc-publish needs one per line: "26.4, 26.4.1" on a single line matches nothing.
+          gv="$(tr ',' '\n' < .github/mc-game-versions.txt | tr -d ' \t\r' | sed '/^$/d')"
+          [ -n "$gv" ] || { echo "::error::No versions in .github/mc-game-versions.txt"; exit 1; }
+          { echo "game_versions<<EOF"; echo "$gv"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG | version=${TAG#v} | game-versions=$(echo $gv)"
 
       - name: Build pack zips
         env:

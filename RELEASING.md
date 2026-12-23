@@ -24,9 +24,9 @@ to Modrinth — no manual zipping or uploading.
 3. **Commit and push** to `main`.
 
    > ⚠️ Push **before** publishing the release. For `release` events, GitHub Actions
-   > runs the workflow from the **default branch's latest commit**, not from the
-   > tagged commit. If the workflow or config isn't on `main` yet, the release won't
-   > publish correctly.
+   > runs the workflow and builds the packs from the **tagged commit**. A fix pushed
+   > to `main` afterwards isn't picked up by re-running the old run: delete the release
+   > and its tag, then publish it again.
 4. **Publish a GitHub Release**:
    - Tag: `vX.Y.Z` (e.g. `v1.7.11`)
    - Title: e.g. `Mystcraft Datapack v1.7.11`
