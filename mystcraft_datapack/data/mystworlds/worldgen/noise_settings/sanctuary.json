@@ -2,9 +2,6 @@
   "sea_level": 64,
   "disable_mob_generation": false,
   "legacy_random_source": false,
-  "default_block": {
-    "id": "minecraft:stone"
-  },
   "default_fluid": {
     "id": "minecraft:water",
     "properties": {
@@ -57,9 +54,7 @@
             "type": "minecraft:mul",
             "left": 1,
             "right": {
-              "type": "minecraft:interpolated",
-              "cell_size_xz": 8,
-              "cell_size_y": 8,
+              "type": "minecraft:upscale",
               "input": {
                 "type": "minecraft:blend_density",
                 "input": {
@@ -108,6 +103,18 @@
                     }
                   }
                 }
+              },
+              "x": {
+                "cell_size": 8,
+                "mode": "interpolate_linear"
+              },
+              "y": {
+                "cell_size": 8,
+                "mode": "interpolate_linear"
+              },
+              "z": {
+                "cell_size": 8,
+                "mode": "interpolate_linear"
               }
             }
           }
@@ -282,6 +289,12 @@
               }
             }
           ]
+        }
+      },
+      {
+        "type": "minecraft:block",
+        "result_state": {
+          "id": "minecraft:stone"
         }
       }
     ]

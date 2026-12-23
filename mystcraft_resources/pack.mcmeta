@@ -1,8 +1,8 @@
 {
   "pack": {
-    "description": "Resources for Mystcraft Datapack for MC 26.3",
-    "min_format": [97, 1],
-    "max_format": [97, 1]
+    "description": "Resources for Mystcraft Datapack for MC 26.4",
+    "min_format": [104, 0],
+    "max_format": [104, 0]
   }
 
 }
