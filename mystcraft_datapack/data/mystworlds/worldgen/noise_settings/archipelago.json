@@ -2,9 +2,6 @@
   "sea_level": 128,
   "disable_mob_generation": false,
   "legacy_random_source": false,
-  "default_block": {
-    "id": "minecraft:stone"
-  },
   "default_fluid": {
     "id": "minecraft:water",
     "properties": {
@@ -50,10 +47,20 @@
       "min_inclusive": -0.1,
       "max_exclusive": 0.9999999999999999,
       "input": {
-        "type": "minecraft:interpolated",
-        "cell_size_xz": 4,
-        "cell_size_y": 4,
-        "input": "minecraft:end/islands"
+        "type": "minecraft:upscale",
+        "input": "minecraft:end/islands",
+        "x": {
+          "cell_size": 4,
+          "mode": "interpolate_linear"
+        },
+        "y": {
+          "cell_size": 4,
+          "mode": "interpolate_linear"
+        },
+        "z": {
+          "cell_size": 4,
+          "mode": "interpolate_linear"
+        }
       },
       "when_in_range": {
         "type": "minecraft:mul",
@@ -138,9 +145,7 @@
                 "input": {
                   "type": "minecraft:add",
                   "left": {
-                    "type": "minecraft:interpolated",
-                    "cell_size_xz": 4,
-                    "cell_size_y": 4,
+                    "type": "minecraft:upscale",
                     "input": {
                       "type": "minecraft:mul",
                       "left": {
@@ -161,6 +166,18 @@
                         }
                       },
                       "right": 10
+                    },
+                    "x": {
+                      "cell_size": 4,
+                      "mode": "interpolate_linear"
+                    },
+                    "y": {
+                      "cell_size": 4,
+                      "mode": "interpolate_linear"
+                    },
+                    "z": {
+                      "cell_size": 4,
+                      "mode": "interpolate_linear"
                     }
                   },
                   "right": {
@@ -343,13 +360,23 @@
                           "left": {
                             "type": "minecraft:add",
                             "left": {
-                              "type": "minecraft:interpolated",
-                              "cell_size_xz": 4,
-                              "cell_size_y": 4,
+                              "type": "minecraft:upscale",
                               "input": {
                                 "type": "minecraft:mul",
                                 "left": "minecraft:overworld/ridges",
                                 "right": -1
+                              },
+                              "x": {
+                                "cell_size": 4,
+                                "mode": "interpolate_linear"
+                              },
+                              "y": {
+                                "cell_size": 4,
+                                "mode": "interpolate_linear"
+                              },
+                              "z": {
+                                "cell_size": 4,
+                                "mode": "interpolate_linear"
                               }
                             },
                             "right": -0.05
@@ -556,6 +583,12 @@
             }
           }
         ]
+      },
+      {
+        "type": "minecraft:block",
+        "result_state": {
+          "id": "minecraft:stone"
+        }
       }
     ]
   }
